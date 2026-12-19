@@ -1,0 +1,21 @@
+name: Validate Bluetooth task
+on:
+  push:
+    branches: [ci/bluetooth-audio-discovery]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
+        with:
+          enable-cache: false
+      - name: Run the upstream Harbor verifier
+        run: python3 .github/check.py tasks/bluetooth-audio-discovery
